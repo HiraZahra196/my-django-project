@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ name }} - Profile</title>
+    <style>
+        body { font-family: Arial; background: #f3e8ff; margin: 0; padding: 30px; }
+        .card { max-width: 750px; margin: auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+        .header { text-align: center; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; padding: 25px; border-radius: 15px; }
+        .profile-pic { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 5px solid white; }
+        .header h1 { margin: 10px 0 0 0; font-size: 38px; }
+        h2 { color: #7c3aed; border-bottom: 2px solid #f3e8ff; padding-bottom: 5px; }
+        .info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .box { background: #faf5ff; padding: 12px; border-radius: 10px; }
+        .box b { color: #7c3aed; }
+        .hobby { display: inline-block; background: #7c3aed; color: white; padding: 7px 14px; border-radius: 20px; margin: 4px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #7c3aed; color: white; padding: 10px; }
+        td { padding: 10px; border-bottom: 1px solid #eee; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <img src="{% static 'images/student.jpg' %}" alt="Student" class="profile-pic">
+        <h1>{{ name }}</h1>
+    </div>
+
+    <h2>Personal Information</h2>
+    <div class="info">
+        <div class="box"><b>Semester:</b> {{ semester }}</div>
+        <div class="box"><b>Section:</b> {{ section }}</div>
+        <div class="box"><b>Roll No:</b> {{ roll }}</div>
+        <div class="box"><b>Academic Year:</b> {{ academic_year }}</div>
+        <div class="box"><b>Gender:</b> {{ gender }}</div>
+        <div class="box"><b>Religion:</b> {{ religion }}</div>
+        <div class="box"><b>Blood Group:</b> {{ blood_group }}</div>
+        <div class="box"><b>Phone:</b> {{ phone_num }}</div>
+    </div>
+
+    <h2>My Hobbies</h2>
+    {% for hobby in hobbies %}
+        <span class="hobby">{{ hobby }}</span>
+    {% endfor %}
+
+    <h2>Qualification</h2>
+    <table>
+        <tr><th>Degree</th><th>Board</th><th>Year</th><th>Marks</th></tr>
+        {% for q in qualification %}
+        <tr>
+            <td>{{ q.degree }}</td>
+            <td>{{ q.board }}</td>
+            <td>{{ q.year }}</td>
+            <td>{{ q.marks }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+<div style="text-align:center; margin-top:25px;">
+    <a href="/contact/" style="background:#7c3aed; color:white; padding:12px 30px; border-radius:25px; text-decoration:none; font-weight:bold;">Contact Us</a>
+</div>
+</html>
