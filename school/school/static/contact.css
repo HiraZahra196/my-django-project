@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f3e8ff;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Main Card */
+.card {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.header {
+    text-align: center;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.header p {
+    margin-bottom: 0;
+}
+
+/* Contact Information */
+.box {
+    background: #faf5ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    color: #333;
+}
+
+.box b {
+    color: #7c3aed;
+}
+
+/* Form */
+form {
+    margin-top: 20px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-family: Arial;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Send Button */
+button {
+    width: 100%;
+    background: #7c3aed;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 25px;
+    margin-top: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ec4899;
+}
+
+/* Registration and Back Buttons */
+.reg-btn {
+    display: block;
+    text-align: center;
+    background: #ec4899;
+    color: white;
+    padding: 13px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.reg-btn:hover {
+    background: #7c3aed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}

@@ -1,48 +1,60 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
-    <style>
-        body { font-family: Arial; background: #f3e8ff; margin: 0; padding: 30px; }
-        .card { max-width: 600px; margin: auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
-        .header { text-align: center; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; padding: 25px; border-radius: 15px; }
-        .header h1 { margin: 0; }
-        .box { background: #faf5ff; padding: 14px; border-radius: 10px; margin-top: 12px; }
-        .box b { color: #7c3aed; }
-        input, textarea { width: 100%; padding: 12px; margin-top: 12px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: Arial; }
-        button { width: 100%; background: #7c3aed; color: white; padding: 13px; border: none; border-radius: 25px; margin-top: 15px; font-weight: bold; cursor: pointer; }
-        .reg-btn { display: block; text-align: center; background: #ec4899; color: white; padding: 13px; border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 15px; }
-        .success { background: #dcfce7; color: #166534; padding: 15px; border-radius: 10px; margin-top: 20px; }
-    </style>
+
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
 </head>
+
 <body>
+
 <div class="card">
+
     <div class="header">
         <h1>Contact Us</h1>
         <p>We would love to hear from you</p>
     </div>
 
-    <div class="box"><b>Phone:</b> {{ phone }}</div>
-    <div class="box"><b>Email:</b> {{ email }}</div>
-    <div class="box"><b>Address:</b> {{ address }}</div>
+    <div class="box">
+        <b>Phone:</b> {{ phone }}
+    </div>
 
-    <form method="get">
-        <input type="text" name="name" placeholder="Your Name">
-        <input type="email" name="email" placeholder="Your Email">
-        <textarea name="message" rows="4" placeholder="Your Message"></textarea>
+    <div class="box">
+        <b>Email:</b> {{ email }}
+    </div>
+
+    <div class="box">
+        <b>Address:</b> {{ address }}
+    </div>
+
+    <form method="get" action="{% url 'contact_submit' %}">
+
+        <input type="text" name="name"
+               placeholder="Your Name" required>
+
+        <input type="email" name="email"
+               placeholder="Your Email" required>
+
+        <textarea name="message" rows="4"
+                  placeholder="Your Message" required></textarea>
+
         <button type="submit">Send Message</button>
+
     </form>
 
-    {% if sender_name %}
-    <div class="success">
-        <b>Message Sent Successfully!</b><br>
-        Name: {{ sender_name }}<br>
-        Email: {{ sender_email }}<br>
-        Message: {{ message }}
-    </div>
-    {% endif %}
+    <a href="{% url 'registration' %}" class="reg-btn">
+        Registration
+    </a>
 
-    <a href="/registration/" class="reg-btn">Registration</a>
+    <a href="{% url 'home' %}" class="reg-btn">
+        Back to Profile
+    </a>
+
 </div>
+
 </body>
 </html>

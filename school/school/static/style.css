@@ -1,0 +1,25 @@
+body { font-family: Arial, sans-serif; background: #f3e8ff; margin: 0; padding: 30px; }
+.card { max-width: 750px; margin: auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+.header { text-align: center; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; padding: 25px; border-radius: 15px; }
+.profile-pic { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 5px solid white; }
+.header h1 { margin: 10px 0 0 0; font-size: 38px; }
+h2 { color: #7c3aed; border-bottom: 2px solid #f3e8ff; padding-bottom: 5px; }
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.box { background: #faf5ff; padding: 12px; border-radius: 10px; }
+.box b { color: #7c3aed; }
+.hobby { display: inline-block; background: #7c3aed; color: white; padding: 7px 14px; border-radius: 20px; margin: 4px; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #7c3aed; color: white; padding: 10px; }
+td { padding: 10px; border-bottom: 1px solid #eee; text-align: center; }
+
+/* Buttons */
+.buttons { text-align: center; margin-top: 20px; }
+.btn { display: inline-block; background: #7c3aed; color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; margin: 5px; }
+.btn:hover { background: #5b21b6; }
+
+/* Mobile */
+@media (max-width: 600px) {
+    body { padding: 12px; }
+    .card { padding: 18px; }
+    .info { grid-template-columns: 1fr; }
+}

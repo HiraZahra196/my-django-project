@@ -1,65 +1,49 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Registration</title>
-    <style>
-        body { font-family: Arial; background: #f3e8ff; margin: 0; padding: 30px; }
-        .card { max-width: 600px; margin: auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
-        .header { text-align: center; background: linear-gradient(135deg, #7c3aed, #ec4899); color: white; padding: 25px; border-radius: 15px; }
-        .header h1 { margin: 0; }
-        label { display: block; margin-top: 15px; font-weight: bold; color: #7c3aed; }
-        input, select { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: Arial; }
-        button { width: 100%; background: #7c3aed; color: white; padding: 13px; border: none; border-radius: 25px; margin-top: 20px; font-weight: bold; cursor: pointer; }
-        .back-btn { display: block; text-align: center; background: #ec4899; color: white; padding: 13px; border-radius: 25px; text-decoration: none; font-weight: bold; margin-top: 15px; }
-        .success { background: #dcfce7; color: #166534; padding: 15px; border-radius: 10px; margin-top: 20px; }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    
+<link rel="stylesheet" href="{% static 'registration.css' %}">
 </head>
+
 <body>
-<div class="card">
-    <div class="header">
-        <h1>Registration</h1>
-        <p>Create your student account</p>
-    </div>
 
-    <form method="post">
+<div class="container">
+
+    <h1>Student Registration Form</h1>
+
+    <form method="POST" action="{% url 'registration_submit' %}">
         {% csrf_token %}
-        <label>Full Name</label>
-        <input type="text" name="name" placeholder="Enter your name">
 
-        <label>Email</label>
-        <input type="email" name="email" placeholder="Enter your email">
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
 
-        <label>Phone Number</label>
-        <input type="text" name="phone" placeholder="Enter your phone number">
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
 
-        <label>Semester</label>
-        <select name="semester">
-            <option>1st</option>
-            <option>2nd</option>
-            <option selected>3rd</option>
-            <option>4th</option>
-        </select>
+        <label>Phone Number:</label>
+        <input type="text" name="phone" placeholder="Enter phone number" required>
 
-        <label>Section</label>
-        <select name="section">
-            <option selected>A</option>
-            <option>B</option>
-            <option>C</option>
-        </select>
+        <label>Semester:</label>
+        <input type="text" name="semester" placeholder="Enter semester" required>
 
-        <button type="submit">Register</button>
+        <label>Section:</label>
+        <input type="text" name="section" placeholder="Enter section" required>
+
+        <button type="submit">Submit Registration</button>
+
     </form>
 
-    {% if name %}
-    <div class="success">
-        <b>Registration Successful!</b><br>
-        Name: {{ name }}<br>
-        Email: {{ email }}<br>
-        Phone: {{ phone }}
-    </div>
-    {% endif %}
+    <a href="{% url 'home' %}" class="back-btn">
+        Back to Profile
+    </a>
 
-    <a href="/" class="back-btn">Back to Profile</a>
 </div>
+
 </body>
 </html>
