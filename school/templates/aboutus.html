@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea, #764ba2); }
+        .card { width: 90%; max-width: 550px; background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #5b21b6; margin-bottom: 10px; }
+        p { color: #444; line-height: 1.6; }
+        .btn { display: inline-block; margin-top: 20px; padding: 12px 28px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-decoration: none; border-radius: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>About Us</h1>
+        <p>Welcome to our website. We are students learning Django and web development.</p>
+        <p>Our goal is to build simple and useful web pages using Django templates, forms and views.</p>
+        <a href="{% url 'home' %}" class="btn">Back to Profile</a>
+    </div>
+</body>
+</html>

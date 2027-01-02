@@ -31,7 +31,8 @@
         <b>Address:</b> {{ address }}
     </div>
 
-    <form method="get" action="{% url 'contact_submit' %}">
+    <form method="post" action="{% url 'contact_submit' %}">
+        {% csrf_token %}
 
         <input type="text" name="name"
                placeholder="Your Name" required>
